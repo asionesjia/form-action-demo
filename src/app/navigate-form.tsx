@@ -4,6 +4,7 @@ import { useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { navigateAction } from "./actions";
 import { Input } from "@/components/ui/input";
+import { Spinner } from "@/components/ui/spinner";
 import { toastManager } from "@/components/ui/toast";
 import { SubmitButton } from "./submit-button";
 
@@ -21,6 +22,14 @@ export function NavigateForm() {
       router.push(`/redirecting?url=${encodeURIComponent(state.url)}`);
     }
   }, [state, router]);
+
+  if (state?.url) {
+    return (
+      <div className="flex items-center justify-center py-6">
+        <Spinner className="size-5 text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <form action={action} className="flex flex-col gap-4">
