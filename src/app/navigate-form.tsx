@@ -19,7 +19,11 @@ export function NavigateForm() {
         type: "success",
       });
 
-      router.push(`/redirecting?url=${encodeURIComponent(state.url)}`);
+      if (state.url.startsWith("http")) {
+        window.location.href = state.url;
+      } else {
+        router.push(state.url);
+      }
     }
   }, [state, router]);
 
